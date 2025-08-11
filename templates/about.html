@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>About FeelWell</h1>
+        <p id="about-text">{{ about_text }}</p>
+        <audio controls src="{{ url_for('static', filename=audio_file) }}"></audio>
+        <br>
+        <a href="{{ url_for('questionnaire', lang=lang) }}" class="button">Proceed to Questionnaire</a>
+    </div>
+</body>
+</html>

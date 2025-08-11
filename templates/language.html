@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Selection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Select Your Language</h1>
+        <form action="{{ url_for('language_selection') }}" method="post">
+            <button type="submit" name="language" value="en" class="button">English</button>
+            <button type="submit" name="language" value="ta" class="button">தமிழ்</button>
+        </form>
+    </div>
+</body>
+</html>

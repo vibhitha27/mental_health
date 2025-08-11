@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionnaire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Questionnaire</h1>
+        <p>Please select all that apply to you.</p>
+        <form action="{{ url_for('predict') }}" method="post">
+            <input type="hidden" name="lang" value="{{ lang }}">
+            {% for key, question_data in questions.items() %}
+            <div class="question-item">
+                <input type="checkbox" id="{{ key }}" name="symptoms" value="{{ question_data.en }}">
+                <label for="{{ key }}">{{ question_data.translated }}</label>
+                <audio controls src="{{ url_for('static', filename=audio_files[key]) }}"></audio>
+            </div>
+            {% endfor %}
+            
+            <!-- Other symptoms text input -->
+            <div class="question-item other-symptoms">
+                <label for="other_symptoms">{{ other_label }}</label>
+                <textarea id="other_symptoms" name="other_symptoms" rows="3"></textarea>
+            </div>
+            <br>
+            <button type="submit" class="button">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Your Results</h1>
+        <p>{{ result_text }}</p>
+        <audio controls src="{{ url_for('static', filename=result_audio) }}"></audio>
+        
+        {% if other_symptoms %}
+        <div class="user-input-section">
+            <h3>You also mentioned:</h3>
+            <p class="user-input">{{ other_symptoms }}</p>
+        </div>
+        {% endif %}
+        
+        {% if show_suggestions %}
+        <h2>Mental Wellness Suggestions</h2>
+        <div class="suggestions-container">
+            {% for suggestion in suggestions %}
+            <div class="suggestion-item">
+                <p>{{ suggestion }}</p>
+                <audio controls src="{{ url_for('static', filename=suggestion_audios[suggestion]) }}"></audio>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <br>
+        <a href="{{ url_for('index') }}" class="button">Go Home</a>
+    </div>
+</body>
+</html>
